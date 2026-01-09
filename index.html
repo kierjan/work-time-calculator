@@ -9,20 +9,16 @@
       font-family: Arial, Helvetica, sans-serif;
       background: #f4f6f8;
       padding: 20px;
-    }
-
-    h1 {
-      text-align: center;
-      margin-bottom: 20px;
+      font-size: 18px; /* overall zoom / bigger text */
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: auto;
       background: #ffffff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     }
 
     table {
@@ -33,39 +29,45 @@
 
     th, td {
       border: 1px solid #ddd;
-      padding: 8px;
+      padding: 12px;
       text-align: center;
+      font-size: 18px;
     }
 
     th {
       background-color: #f0f2f5;
       position: sticky;
       top: 0;
+      font-size: 19px;
     }
 
     input[type="time"],
     input[type="number"] {
       width: 100%;
-      padding: 4px;
+      padding: 8px;
+      font-size: 17px;
       box-sizing: border-box;
     }
 
     .total-hours {
-      font-size: 18px;
+      font-size: 22px;
       text-align: right;
-      margin-top: 15px;
+      margin-top: 20px;
       font-weight: bold;
     }
 
     @media (max-width: 768px) {
-      table {
-        font-size: 12px;
+      body {
+        font-size: 16px;
+      }
+      th, td {
+        font-size: 16px;
+        padding: 10px;
       }
     }
   </style>
 </head>
 <body>
-  <h1>Work Time Calculator<br><small>December 2025 – February 2026 + First Week of March 2026</small></h1>
 
   <div class="container">
     <table id="timeTable">
