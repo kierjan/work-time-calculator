@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Time Calculator</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f0f2f5;
+      position: sticky;
+      top: 0;
+    }
+
+    input[type="time"],
+    input[type="number"] {
+      width: 100%;
+      padding: 4px;
+      box-sizing: border-box;
+    }
+
+    .total-hours {
+      font-size: 18px;
+      text-align: right;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Work Time Calculator<br><small>December 2025 – February 2026 + First Week of March 2026</small></h1>
+
+  <div class="container">
+    <table id="timeTable">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Time In (AM/PM)</th>
+          <th>Time Out (AM/PM)</th>
+          <th>Break (hrs)</th>
+          <th>Daily Hours</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Generated rows -->
+      </tbody>
+    </table>
+
+    <div class="total-hours">
+      Total Hours: <span id="grandTotal">0.00</span>
+    </div>
+  </div>
+
+  <script>
+    const tbody = document.querySelector('#timeTable tbody');
+    const grandTotalEl = document.getElementById('grandTotal');
+
+    // Date ranges:
+    // December 1, 2025 – February 28, 2026
+    // March 1 – March 7, 2026 (first week only)
+
+    const ranges = [
+      { start: new Date(2025, 11, 1), end: new Date(2026, 1, 28) }, // Dec–Feb
+      { start: new Date(2026, 2, 1), end: new Date(2026, 2, 7) }   // March (1st week)
+    ];
+
+    function formatDate(date) {
+      return date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: '2-digit',
+        year: 'numeric'
+      });
+    }
+
+    function createRows() {
+      ranges.forEach(range => {
+        let currentDate = new Date(range.start);
+
+        while (currentDate <= range.end) {
+          const tr = document.createElement('tr');
+
+          tr.innerHTML = `
+            <td>${formatDate(currentDate)}</td>
+            <td><input type="time" class="time-in"></td>
+            <td><input type="time" class="time-out"></td>
+            <td><input type="number" class="break" min="0" step="0.25" value="0"></td>
+            <td class="daily-total">0.00</td>
+          `;
+
+          tbody.appendChild(tr);
+          currentDate.setDate(currentDate.getDate() + 1);
+        }
+      });
+    }
+
+    function calculateHours(timeIn, timeOut, breakHours) {
+      if (!timeIn || !timeOut) return 0;
+
+      const inDate = new Date(`1970-01-01T${timeIn}`);
+      const outDate = new Date(`1970-01-01T${timeOut}`);
+
+      let diff = (outDate - inDate) / (1000 * 60 * 60);
+
+      if (diff < 0) diff += 24; // overnight support
+
+      diff -= breakHours;
+      return diff > 0 ? diff : 0;
+    }
+
+    function updateCalculations() {
+      let grandTotal = 0;
+
+      document.querySelectorAll('#timeTable tbody tr').forEach(row => {
+        const timeIn = row.querySelector('.time-in').value;
+        const timeOut = row.querySelector('.time-out').value;
+        const breakHours = parseFloat(row.querySelector('.break').value) || 0;
+        const dailyCell = row.querySelector('.daily-total');
+
+        const hours = calculateHours(timeIn, timeOut, breakHours);
+        dailyCell.textContent = hours.toFixed(2);
+        grandTotal += hours;
+      });
+
+      grandTotalEl.textContent = grandTotal.toFixed(2);
+    }
+
+    createRows();
+    tbody.addEventListener('input', updateCalculations);
+  </script>
+</body>
+</html>
